@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Acción - Sistema Autosostenible</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 1400px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card h3 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .card li {
+            padding: 6px 0;
+            color: #333;
+            font-size: 0.95em;
+            line-height: 1.5;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .card li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #43e97b;
+            font-weight: bold;
+        }
+        
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .phase {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .phase-number {
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        
+        .phase h4 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .phase p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+        
+        .budget-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .budget-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .budget-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .budget-table .total-row {
+            background: #e8eaf6;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .icon {
+            font-size: 1.3em;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #feca57 0%, #ff6b6b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .highlight-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .highlight-box p {
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid, .timeline {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🌱 PLAN DE ACCIÓN</h1>
+            <p>Sistema de Hidroponía Autosostenible con Energía Solar y Automatización</p>
+        </div>
+        
+        <!-- COMPONENTES DEL SISTEMA -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">⚙️</span> Componentes del Sistema Autosostenible
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3><span class="icon">☀️</span> Sistema Solar</h3>
+                    <ul>
+                        <li>Panel solar 50W policristalino</li>
+                        <li>Batería 12V 7Ah recargable</li>
+                        <li>Controlador de carga 10A</li>
+                        <li>Inversores DC-DC 12V a 5V</li>
+                        <li>Cables y conectores solares</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">⏰</span> Automatización</h3>
+                    <ul>
+                        <li>Arduino UNO + módulo RTC</li>
+                        <li>Temporizador programable</li>
+                        <li>Relés 5V (2 canales)</li>
+                        <li>Bomba de agua 12V sumergible</li>
+                        <li>Electroválvulas 12V (2 unidades)</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">📡</span> Sensores IoT</h3>
+                    <ul>
+                        <li>Sensor de humedad de suelo (x2)</li>
+                        <li>Sensor de nivel de agua</li>
+                        <li>Sensor de temperatura DHT22</li>
+                        <li>Sensor de luz (LDR)</li>
+                        <li>Display LCD 16x2 para datos</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">💧</span> Sistema de Riego</h3>
+                    <ul>
+                        <li>Reservorio 20L reciclado</li>
+                        <li>Tuberías PVC 1/2" (5m)</li>
+                        <li>Goteros ajustables (x10)</li>
+                        <li>Filtro de malla</li>
+                        <li>Válvulas check anti-retorno</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">📱</span> Monitoreo Remoto</h3>
+                    <ul>
+                        <li>Módulo WiFi ESP8266</li>
+                        <li>App móvil básica (Blynk)</li>
+                        <li>Alertas por notificación</li>
+                        <li>Dashboard web simple</li>
+                        <li>Registro de datos en nube</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">🔧</span> Estructura y Montaje</h3>
+                    <ul>
+                        <li>Caja hermética para electrónica</li>
+                        <li>Soporte para panel solar</li>
+                        <li>Conectores impermeables</li>
+                        <li>Protoboard o PCB personalizada</li>
+                        <li>Etiquetas y señalización</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TIMELINE DE IMPLEMENTACIÓN -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📅</span> Cronograma de Implementación (4 Fases)
+            </div>
+            <div class="timeline">
+                <div class="phase">
+                    <div class="phase-number">1</div>
+                    <h4>FASE 1: BÁSICO</h4>
+                    <p><strong>Mes 1-2</strong></p>
+                    <p>Sistema manual con materiales reciclados. Validar viabilidad y capacitar estudiantes.</p>
+                </div>
+                
+                <div class="phase">
+                    <div class="phase-number">2</div>
+                    <h4>FASE 2: SOLAR</h4>
+                    <p><strong>Mes 3-4</strong></p>
+                    <p>Integrar panel solar, batería y bomba de agua. Independencia energética completa.</p>
+                </div>
+                
+                <div class="phase">
+                    <div class="phase-number">3</div>
+                    <h4>FASE 3: AUTOMATIZADO</h4>
+                    <p><strong>Mes 5-6</strong></p>
+                    <p>Agregar Arduino, temporizadores, sensores y riego automatizado programado.</p>
+                </div>
+                
+                <div class="phase">
+                    <div class="phase-number">4</div>
+                    <h4>FASE 4: IoT</h4>
+                    <p><strong>Mes 7-8</strong></p>
+                    <p>Conectividad WiFi, monitoreo remoto, app móvil y optimización con IA básica.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PRESUPUESTO -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">💰</span> Presupuesto por Fases
+            </div>
+            <table class="budget-table">
+                <thead>
+                    <tr>
+                        <th>FASE</th>
+                        <th>COMPONENTES PRINCIPALES</th>
+                        <th>COSTO ESTIMADO</th>
+                        <th>COSTO ACUMULADO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Fase 1: Básico</strong></td>
+                        <td>Materiales reciclados + semillas opcionales</td>
+                        <td>S/. 0 - 20</td>
+                        <td>S/. 20</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 2: Solar</strong></td>
+                        <td>Panel 50W + Batería 12V + Controlador + Bomba</td>
+                        <td>S/. 280 - 350</td>
+                        <td>S/. 370</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 3: Automatizado</strong></td>
+                        <td>Arduino + RTC + Sensores + Relés + Válvulas</td>
+                        <td>S/. 180 - 220</td>
+                        <td>S/. 590</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fase 4: IoT</strong></td>
+                        <td>ESP8266 + App Blynk + Display + Conectividad</td>
+                        <td>S/. 80 - 120</td>
+                        <td>S/. 710</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2">INVERSIÓN TOTAL SISTEMA COMPLETO</td>
+                        <td colspan="2">S/. 540 - 710 ($142 - $187 USD)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- FUNCIONALIDADES -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">🎯</span> Funcionalidades del Sistema Autosostenible
+            </div>
+            <div class="content-grid">
+                <div class="card">
+                    <h3><span class="icon">⏰</span> Riego Programado</h3>
+                    <ul>
+                        <li>3 riegos diarios automáticos</li>
+                        <li>Duración ajustable (5-15 min)</li>
+                        <li>Horarios optimizados (7am, 1pm, 6pm)</li>
+                        <li>Suspensión en días lluviosos</li>
+                        <li>Modo vacaciones</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">💧</span> Gestión de Agua</h3>
+                    <ul>
+                        <li>Monitoreo nivel de reservorio</li>
+                        <li>Alerta de nivel bajo (<20%)</li>
+                        <li>Riego inteligente según humedad</li>
+                        <li>Recirculación automática</li>
+                        <li>Ahorro de agua medible</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">📊</span> Datos en Tiempo Real</h3>
+                    <ul>
+                        <li>Humedad del sustrato</li>
+                        <li>Temperatura y humedad aire</li>
+                        <li>Nivel de luz solar</li>
+                        <li>Estado de batería solar</li>
+                        <li>Historial de riegos</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">🔔</span> Alertas Inteligentes</h3>
+                    <ul>
+                        <li>Reservorio vacío</li>
+                        <li>Batería baja (<30%)</li>
+                        <li>Sensor desconectado</li>
+                        <li>Temperatura extrema</li>
+                        <li>Falla en bomba</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">☀️</span> Energía Autónoma</h3>
+                    <ul>
+                        <li>100% energía solar</li>
+                        <li>Batería 24-48h autonomía</li>
+                        <li>Carga automática diurna</li>
+                        <li>Protección sobrecarga</li>
+                        <li>Indicador nivel energía</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="icon">🎓</span> Valor Educativo</h3>
+                    <ul>
+                        <li>Programación Arduino</li>
+                        <li>Energías renovables</li>
+                        <li>IoT y conectividad</li>
+                        <li>Análisis de datos</li>
+                        <li>Resolución de problemas tech</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BENEFICIOS -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">✨</span> Beneficios del Sistema Autosostenible
+            </div>
+            <div class="content-grid">
+                <div class="card" style="border-left-color: #43e97b;">
+                    <h3><span class="icon">🌍</span> Ambientales</h3>
+                    <ul>
+                        <li>Cero emisiones de CO₂</li>
+                        <li>90% ahorro de agua</li>
+                        <li>Energía 100% renovable</li>
+                        <li>Reciclaje productivo</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="border-left-color: #4facfe;">
+                    <h3><span class="icon">💼</span> Operativos</h3>
+                    <ul>
+                        <li>Mantenimiento mínimo</li>
+                        <li>Funciona en vacaciones</li>
+                        <li>No depende de electricidad</li>
+                        <li>Operación 24/7</li>
+                    </ul>
+                </div>
+                
+                <div class="card" style="border-left-color: #fa709a;">
+                    <h3><span class="icon">📚</span> Educativos</h3>
+                    <ul>
+                        <li>Competencias STEM avanzadas</li>
+                        <li>Programación práctica</li>
+                        <li>Análisis de datos reales</li>
+                        <li>Innovación tecnológica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONCLUSIÓN -->
+        <div class="highlight-box">
+            <h3>🚀 Estrategia de Implementación Gradual</h3>
+            <p>
+                <strong>Comenzar simple (Fase 1)</strong> para validar el concepto y capacitar al equipo, 
+                luego <strong>escalar progresivamente</strong> (Fases 2-4) según disponibilidad de recursos y dominio técnico. 
+                Cada fase es <strong>funcional e independiente</strong>, permitiendo pausas o aceleraciones según necesidad. 
+                Sistema final: <strong>Autosostenible, inteligente y replicable</strong> en cualquier institución educativa.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
